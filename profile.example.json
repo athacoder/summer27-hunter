@@ -15,22 +15,22 @@
   "state": "Karnataka",
   "country": "India",
   "postal_code": "560001",
-  "citizenship": "India",
+  "citizenship": "Indian",
   "willing_to_relocate": "Yes",
   "school": "Example Institute of Technology",
   "university": "Example University",
-  "degree": "B.Tech",
-  "major": "Computer Science",
-  "gpa": "8.0",
+  "degree": "Bachelor of Technology (BTech)",
+  "major": "Computer Science and Engineering (Data Science)",
+  "gpa": "8.4",
   "gpa_scale": "10",
   "start_year": "2024",
   "grad_month": "May",
   "grad_year": "2028",
-  "current_year_of_study": "3",
-  "current_company": "",
+  "current_year_of_study": "3rd year",
+  "current_company": "Example Labs",
   "availability": "Summer 2027 (May to July 2027)",
-  "notice_period": "Immediate",
-  "current_ctc": "0",
+  "notice_period": "Available from May 2027",
+  "current_ctc": "0 (currently a student)",
   "expected_stipend": "As per company norms",
   "how_heard": "Company careers page",
   "gender": "Decline to self-identify",
@@ -108,8 +108,49 @@
   },
   "answers": [
     {
-      "match": "why do you want",
-      "answer": "Write your own answer here."
+      "match": "authori[sz]ed to work in india|legally (eligible|authori[sz]ed).*india|work permit.*india",
+      "answer": "Yes"
+    },
+    {
+      "match": "require.*sponsor|need.*visa|sponsorship",
+      "answer_india": "No",
+      "answer_abroad": "Yes"
+    },
+    {
+      "match": "authori[sz]ed to work in (the )?(us|united states|canada|uk|united kingdom)",
+      "answer": "No"
+    },
+    {
+      "match": "(willing|open|able) to relocat|relocate\\?",
+      "answer": "Yes"
+    },
+    {
+      "match": "graduat(e|ion).*(date|year)|expected graduation|year of (passing|graduation)|batch",
+      "answer": "May 2028"
+    },
+    {
+      "match": "currently (enrolled|pursuing)|are you a (current )?student",
+      "answer": "Yes"
+    },
+    {
+      "match": "duration|how long.*intern|available.*(months|weeks)",
+      "answer": "8 to 10 weeks, May to July 2027"
+    },
+    {
+      "match": "start date|when can you start|earliest",
+      "answer": "May 2027"
+    },
+    {
+      "match": "previously (worked|employed|applied)",
+      "answer": "No"
+    },
+    {
+      "match": "notice period",
+      "answer": "Available from May 2027"
+    },
+    {
+      "match": "stipend|salary|compensation expectation",
+      "answer": "As per company norms"
     }
   ]
 }
