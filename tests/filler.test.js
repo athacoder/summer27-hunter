@@ -6,7 +6,7 @@ const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
 const FILLER = fs.readFileSync(path.join(__dirname, "..", "extension", "filler.js"), "utf8");
-const PROFILE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "profile.json"), "utf8"));
+const PROFILE = JSON.parse(fs.readFileSync(path.join(__dirname, "..", process.env.HUNTER_PROFILE || "profile.json"), "utf8"));
 
 function load(html) {
   const dom = new JSDOM(`<!doctype html><body>${html}</body>`, { runScripts: "outside-only" });
@@ -30,8 +30,8 @@ test("Greenhouse-style form: labels with for=", async () => {
     <label for="g">Gender</label><select id="g"><option value="">Select</option><option value="m">Male</option><option value="f">Female</option><option value="d">Decline To Self Identify</option></select>
     <label for="why">Why do you want to join us? Tell us about something you built. *</label><textarea id="why" required></textarea>`);
   const rep = await w.S27Filler.fillForm(w.document, PROFILE, { region: "india", resume: "ai_ml" });
-  assert.equal(val(w, "#first_name"), "Atharva");
-  assert.equal(val(w, "#last_name"), "Shahagadkar");
+  assert.equal(val(w, "#first_name"), PROFILE.first_name);
+  assert.equal(val(w, "#last_name"), PROFILE.last_name);
   assert.equal(val(w, "#email"), PROFILE.email);
   assert.equal(val(w, "#phone"), PROFILE.phone);
   assert.equal(val(w, "#q1"), PROFILE.linkedin);
@@ -53,7 +53,7 @@ test("Lever-style form: name attributes, org means current company", async () =>
     <div class="application-question"><div class="application-label">GitHub URL</div><input name="urls[GitHub]"></div>
     <div class="application-question"><div class="application-label">Portfolio URL</div><input name="urls[Portfolio]"></div>`);
   await w.S27Filler.fillForm(w.document, PROFILE, { region: "india", resume: "swe" });
-  assert.equal(val(w, '[name="name"]'), "Atharva Shahagadkar");
+  assert.equal(val(w, '[name="name"]'), PROFILE.full_name);
   assert.equal(val(w, '[name="org"]'), PROFILE.current_company);
   assert.equal(val(w, '[name="urls[LinkedIn]"]'), PROFILE.linkedin);
   assert.equal(val(w, '[name="urls[GitHub]"]'), PROFILE.github);
@@ -69,7 +69,7 @@ test("Ashby-style form: system field names and label divs", async () => {
     <div><label for="a3">Current GPA</label><input id="a3"></div>
     <div><label for="a4">Where are you located?</label><input id="a4"></div>`);
   await w.S27Filler.fillForm(w.document, PROFILE, { region: "remote", resume: "ai_ml" });
-  assert.equal(val(w, "#_systemfield_name"), "Atharva Shahagadkar");
+  assert.equal(val(w, "#_systemfield_name"), PROFILE.full_name);
   assert.equal(val(w, "#a1"), "May 2028");
   assert.equal(val(w, "#a2"), PROFILE.school);
   assert.equal(val(w, "#a3"), "8.4");
@@ -84,8 +84,8 @@ test("Workday-style form: data-automation-id camelCase", async () => {
     <input data-automation-id="email">
     <input data-automation-id="phone-number">`);
   await w.S27Filler.fillForm(w.document, PROFILE, { region: "india", resume: "swe" });
-  assert.equal(val(w, '[data-automation-id="legalNameSection_firstName"]'), "Atharva");
-  assert.equal(val(w, '[data-automation-id="legalNameSection_lastName"]'), "Shahagadkar");
+  assert.equal(val(w, '[data-automation-id="legalNameSection_firstName"]'), PROFILE.first_name);
+  assert.equal(val(w, '[data-automation-id="legalNameSection_lastName"]'), PROFILE.last_name);
   assert.equal(val(w, '[data-automation-id="addressSection_city"]'), "Bengaluru, Karnataka, India");
   assert.equal(val(w, '[data-automation-id="phone-number"]'), PROFILE.phone);
 });
@@ -133,7 +133,7 @@ test("Graduation year select picks 2028", async () => {
 test("Live Lever form captured from Hevo Data (2026-12-03)", async () => {
   const w = load(fs.readFileSync(path.join(__dirname, "fixtures", "lever_hevo.html"), "utf8"));
   const rep = await w.S27Filler.fillForm(w.document, PROFILE, { region: "india", resume: "swe" });
-  assert.equal(val(w, '[name="name"]'), "Atharva Shahagadkar");
+  assert.equal(val(w, '[name="name"]'), PROFILE.full_name);
   assert.equal(val(w, '[name="email"]'), PROFILE.email);
   assert.equal(val(w, '[name="phone"]'), PROFILE.phone);
   assert.equal(val(w, '[name="location"]'), "Bengaluru, Karnataka, India");
