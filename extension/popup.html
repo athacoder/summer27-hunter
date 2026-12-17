@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { width: 300px; font: 13px/1.45 "Segoe UI", system-ui, sans-serif; margin: 0; padding: 14px; color: #16181d; }
+  h1 { font-size: 15px; margin: 0 0 8px; color: #3b5bdb; }
+  button { width: 100%; margin-top: 6px; padding: 7px; border-radius: 8px; border: 1px solid #ccd; background: #fff; cursor: pointer; font: inherit; }
+  button.primary { background: #3b5bdb; color: #fff; border-color: #3b5bdb; }
+  .muted { color: #667085; font-size: 12px; }
+  .ok { color: #2b8a3e; } .bad { color: #c92a2a; }
+  label { display: flex; gap: 6px; align-items: center; margin-top: 10px; }
+</style></head>
+<body>
+  <h1>Summer '27 Hunter</h1>
+  <div id="server" class="muted">Checking server…</div>
+  <div id="job" style="margin-top:8px"></div>
+  <button id="fill" class="primary">Fill this page (Alt+Shift+F)</button>
+  <button id="applied">Mark applied</button>
+  <button id="dash">Open dashboard</button>
+  <label><input type="checkbox" id="auto"> Auto-fill on Greenhouse, Lever, Ashby, Workday</label>
+  <p class="muted">It never presses Submit. Review, then submit yourself.</p>
+  <script src="popup.js"></script>
+</body></html>

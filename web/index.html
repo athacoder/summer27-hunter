@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer '27 Hunter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">S27</span><div><h1>Summer '27 Hunter</h1><p id="sub">Loading…</p></div></div>
+  <div class="head-actions">
+    <button id="checkBadge" class="badge" title="Self-check report">Self-check: …</button>
+    <button id="refreshBtn">Refresh now</button>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<nav class="tabs">
+  <button data-tab="picks" class="active">Picks</button>
+  <button data-tab="remote">Remote</button>
+  <button data-tab="outreach">Emails</button>
+  <button data-tab="jobs">Jobs</button>
+  <button data-tab="tracker">Tracker</button>
+  <button data-tab="links">More sources</button>
+  <button data-tab="check">Self-check</button>
+  <button data-tab="setup">Setup</button>
+</nav>
+
+<main>
+  <section id="tab-picks" class="tab active">
+    <p class="muted">Ranked by fit score: 100 minus named penalties, each listed under the role. Tier A is 90+. Tier B is the next best, down to 60.
+      Each pick has a resume built for it. Email drafts go only to hiring or general inboxes the company publishes, and nothing is sent automatically:
+      open the draft, read it, send it yourself, then press <i>Mark sent</i>.</p>
+    <div id="picks" class="jobs"></div>
+  </section>
+
+  <section id="tab-remote" class="tab">
+    <p class="muted">Remote options open to you from India. Programs first: open-source mentorships and research fellowships, each checked on its official page.
+      Then remote internship picks, scored the same way as the Picks tab, each with its own resume. Remote job listings come from
+      <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a>; their Apply button opens the Himalayas page for the job.</p>
+    <h3>Programs</h3>
+    <div id="programs" class="jobs"></div>
+    <details class="mail"><summary>Checked and ruled out</summary><ul id="ruled-out" class="reasons"></ul></details>
+    <h3>Remote internship picks</h3>
+    <div id="rpicks" class="jobs"></div>
+  </section>
+  <section id="tab-jobs" class="tab">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search company, title, city">
+      <div class="chips" id="regionChips">
+        <label><input type="checkbox" value="india" checked> India</label>
+        <label><input type="checkbox" value="remote" checked> Remote</label>
+        <label><input type="checkbox" value="abroad"> Abroad</label>
+      </div>
+      <select id="term">
+        <option value="">Any term</option>
+        <option value="Summer 2027,Unknown" selected>Summer 2027 + undated</option>
+        <option value="Summer 2027">Summer 2027 only</option>
+        <option value="Off-cycle 2027">Off-cycle 2027</option>
+      </select>
+      <select id="family">
+        <option value="">All roles</option>
+        <option value="ai_ml,data_science,data_analyst">Data + AI/ML</option>
+        <option value="ai_ml">AI / ML</option>
+        <option value="data_science">Data science</option>
+        <option value="data_analyst">Data analyst</option>
+        <option value="swe">Software</option>
+      </select>
+      <select id="status">
+        <option value="new,shortlisted,opened">To do</option>
+        <option value="">Any status</option>
+        <option value="shortlisted">Shortlisted</option>
+        <option value="applied,interview,offer">Applied +</option>
+        <option value="skipped,rejected">Skipped / rejected</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="hideFlagged"> Hide ineligible</label>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="jobs" class="jobs"></div>
+  </section>
+
+  <section id="tab-outreach" class="tab">
+    <p class="muted">One email per pick company, only to an address the company publishes for hiring (or a general inbox it does not reserve for support, sales or accommodation requests). Drafts sit in your Gmail; nothing is sent without your OK.</p>
+    <p id="outreachSummary"></p>
+    <div id="outreach"></div>
+  </section>
+
+  <section id="tab-tracker" class="tab"><div id="board" class="board"></div></section>
+  <section id="tab-links" class="tab">
+    <p class="muted">These sites have no public API, or their terms forbid scraping, so they are linked instead of pulled. The autofill extension still works on any form you open from them.</p>
+    <div id="links" class="links"></div>
+  </section>
+  <section id="tab-check" class="tab"><div id="check"></div></section>
+  <section id="tab-setup" class="tab">
+    <ol class="setup">
+      <li><b>Server</b>: double-click <code>start.bat</code> in this folder. It serves this page at <code>http://127.0.0.1:8777</code> and refreshes every 6 hours.</li>
+      <li><b>Extension</b>: open <code>chrome://extensions</code>, turn on Developer mode, click <i>Load unpacked</i> and pick the <code>extension</code> folder.</li>
+      <li><b>Apply</b>: press <i>Apply</i> on a job here. The career page opens, the extension fills every field it knows, attaches the right resume and outlines what is left in orange. Read it, answer what's left, press Submit yourself.</li>
+      <li><b>Workday</b> needs a one-time account per company; the extension fills each step when you press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+      <li><b>Every morning</b> at 08:00 the Windows task "Summer27 Hunter daily" refreshes all sources, re-scores your picks, builds resumes for new ones and drafts emails for new companies. The digest is in <code>data\digests</code>; the run log is <code>data\digests\last_run.log</code>.</li>
+      <li><b>Emails</b>: each draft is in your Gmail (the <i>Gmail draft</i> button) and as a <code>.eml</code> file with the resume attached. Check it, attach the resume in Gmail, send it, then press <i>Mark sent</i> here.</li>
+      <li><b>Edit your details</b> in <code>profile.json</code>; the fields listed under <code>_unconfirmed</code> were guessed.</li>
+    </ol>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer hidden">
+  <button class="close" id="closeDrawer" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

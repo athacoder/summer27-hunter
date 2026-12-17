@@ -1,0 +1,7 @@
+{
+  "name": "summer27-hunter",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

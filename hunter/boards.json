@@ -1,0 +1,439 @@
+{
+ "_note": "Public job boards checked live on 2026-12-03, more added 2026-12-16. Add a company by adding its board token; run `python -m hunter.probe <slug>` to find which ATS it uses.",
+ "names": {
+  "hpe": "HPE",
+  "ms": "Morgan Stanley",
+  "db": "Deutsche Bank",
+  "kla": "KLA",
+  "nvidia": "NVIDIA",
+  "citi": "Citi",
+  "hevodata": "Hevo Data",
+  "fampay": "FamPay",
+  "cred": "CRED",
+  "paytm": "Paytm",
+  "meesho": "Meesho",
+  "zeta": "Zeta",
+  "mindtickle": "Mindtickle",
+  "palantir": "Palantir",
+  "fi": "Fi Money",
+  "tekion": "Tekion",
+  "sarvam": "Sarvam AI",
+  "openai": "OpenAI",
+  "snowflake": "Snowflake",
+  "atlan": "Atlan",
+  "notion": "Notion",
+  "temporal": "Temporal",
+  "deepgram": "Deepgram",
+  "cohere": "Cohere",
+  "perplexity": "Perplexity",
+  "replit": "Replit",
+  "supabase": "Supabase",
+  "posthog": "PostHog",
+  "airbyte": "Airbyte",
+  "salesforce": "Salesforce",
+  "intel": "Intel",
+  "adobe": "Adobe",
+  "mastercard": "Mastercard",
+  "target": "Target",
+  "paypal": "PayPal",
+  "motorolasolutions": "Motorola Solutions",
+  "micron": "Micron",
+  "cadence": "Cadence",
+  "blackrock": "BlackRock",
+  "statestreet": "State Street",
+  "thales": "Thales",
+  "astrazeneca": "AstraZeneca",
+  "analogdevices": "Analog Devices",
+  "workday": "Workday",
+  "Rubrik Job Board": "Rubrik",
+  "purestorage": "Pure Storage",
+  "deliveroo": "Deliveroo",
+  "commvault": "Commvault",
+  "sumologic": "Sumo Logic",
+  "agoda": "Agoda",
+  "saucelabs": "Sauce Labs",
+  "godaddy": "GoDaddy",
+  "harnessinc": "Harness",
+  "singlestore": "SingleStore",
+  "togetherai": "Together AI",
+  "vonage": "Vonage",
+  "yugabyte": "YugabyteDB",
+  "mixpanel": "Mixpanel",
+  "starburst": "Starburst",
+  "adyen": "Adyen",
+  "binance": "Binance",
+  "labelbox": "Labelbox",
+  "kong": "Kong",
+  "clickhouse": "ClickHouse",
+  "elevenlabs": "ElevenLabs",
+  "anyscale": "Anyscale",
+  "apollo": "Apollo GraphQL",
+  "redis": "Redis",
+  "amplitude": "Amplitude",
+  "zapier": "Zapier",
+  "wise": "Wise",
+  "grab": "Grab",
+  "ixigo": "ixigo",
+  "unacademy": "Unacademy",
+  "cars24": "Cars24",
+  "interviewbit": "InterviewBit",
+  "koreai": "Kore.ai",
+  "turtlemint": "Turtlemint",
+  "upstox": "Upstox",
+  "whatfix": "Whatfix",
+  "hp": "HP",
+  "philips": "Philips",
+  "boeing": "Boeing",
+  "sprinklr": "Sprinklr",
+  "gehc": "GE HealthCare",
+  "rockwellautomation": "Rockwell Automation",
+  "medtronic": "Medtronic",
+  "gartner": "Gartner",
+  "lseg": "LSEG",
+  "equifax": "Equifax",
+  "transunion": "TransUnion",
+  "ciena": "Ciena",
+  "ptc": "PTC",
+  "marvell": "Marvell",
+  "ebay": "eBay",
+  "cigna": "Cigna",
+  "cloudera": "Cloudera",
+  "autodesk": "Autodesk",
+  "fis": "FIS",
+  "illumina": "Illumina",
+  "baxter": "Baxter",
+  "ntrs": "Northern Trust",
+  "pwc": "PwC"
+ },
+ "greenhouse": [
+  "okta",
+  "zscaler",
+  "mongodb",
+  "databricks",
+  "stripe",
+  "sigmoid",
+  "rubrik",
+  "highradius",
+  "inmobi",
+  "zetaglobal",
+  "gitlab",
+  "fivetran",
+  "twilio",
+  "gleanwork",
+  "elastic",
+  "imc",
+  "towerresearchcapital",
+  "coinbase",
+  "airbnb",
+  "groww",
+  "anthropic",
+  "newrelic",
+  "observeai",
+  "samsara",
+  "turing",
+  "druva",
+  "datadog",
+  "figma",
+  "scaleai",
+  "slice",
+  "cloudflare",
+  "assemblyai",
+  "pinterest",
+  "reddit",
+  "dropbox",
+  "vercel",
+  "purestorage",
+  "deliveroo",
+  "commvault",
+  "sumologic",
+  "agoda",
+  "saucelabs",
+  "godaddy",
+  "harnessinc",
+  "singlestore",
+  "togetherai",
+  "vonage",
+  "yugabyte",
+  "mixpanel",
+  "starburst",
+  "adyen",
+  "binance",
+  "labelbox"
+ ],
+ "lever": [
+  "paytm",
+  "meesho",
+  "hevodata",
+  "zeta",
+  "mindtickle",
+  "cred",
+  "fampay",
+  "palantir",
+  "fi"
+ ],
+ "ashby": [
+  "tekion",
+  "sarvam",
+  "openai",
+  "snowflake",
+  "atlan",
+  "notion",
+  "temporal",
+  "deepgram",
+  "cohere",
+  "perplexity",
+  "replit",
+  "supabase",
+  "posthog",
+  "airbyte",
+  "kong",
+  "clickhouse",
+  "elevenlabs",
+  "anyscale",
+  "apollo",
+  "redis",
+  "amplitude",
+  "zapier"
+ ],
+ "smartrecruiters": [
+  "BoschGroup",
+  "ServiceNow",
+  "Ubisoft2",
+  "LinkedIn3",
+  "Freshworks",
+  "Swiggy",
+  "Visa",
+  "wise",
+  "grab",
+  "ixigo",
+  "unacademy",
+  "cars24",
+  "interviewbit",
+  "koreai",
+  "turtlemint",
+  "upstox",
+  "whatfix"
+ ],
+ "workday": [
+  [
+   "nvidia",
+   "wd5",
+   "NVIDIAExternalCareerSite"
+  ],
+  [
+   "salesforce",
+   "wd12",
+   "External_Career_Site"
+  ],
+  [
+   "hpe",
+   "wd5",
+   "Jobsathpe"
+  ],
+  [
+   "intel",
+   "wd1",
+   "External"
+  ],
+  [
+   "adobe",
+   "wd5",
+   "external_experienced"
+  ],
+  [
+   "mastercard",
+   "wd1",
+   "CorporateCareers"
+  ],
+  [
+   "target",
+   "wd5",
+   "targetcareers"
+  ],
+  [
+   "paypal",
+   "wd1",
+   "jobs"
+  ],
+  [
+   "motorolasolutions",
+   "wd5",
+   "Careers"
+  ],
+  [
+   "micron",
+   "wd1",
+   "External"
+  ],
+  [
+   "kla",
+   "wd1",
+   "Search"
+  ],
+  [
+   "cadence",
+   "wd1",
+   "External_Careers"
+  ],
+  [
+   "ms",
+   "wd5",
+   "External"
+  ],
+  [
+   "blackrock",
+   "wd1",
+   "BlackRock_Professional"
+  ],
+  [
+   "db",
+   "wd3",
+   "DBWebsite"
+  ],
+  [
+   "citi",
+   "wd5",
+   "2"
+  ],
+  [
+   "statestreet",
+   "wd1",
+   "Global"
+  ],
+  [
+   "thales",
+   "wd3",
+   "Careers"
+  ],
+  [
+   "astrazeneca",
+   "wd3",
+   "Careers"
+  ],
+  [
+   "analogdevices",
+   "wd1",
+   "External"
+  ],
+  [
+   "workday",
+   "wd5",
+   "Workday"
+  ],
+  [
+   "hp",
+   "wd5",
+   "ExternalCareerSite"
+  ],
+  [
+   "philips",
+   "wd3",
+   "jobs-and-careers"
+  ],
+  [
+   "boeing",
+   "wd1",
+   "EXTERNAL_CAREERS"
+  ],
+  [
+   "sprinklr",
+   "wd1",
+   "careers"
+  ],
+  [
+   "gehc",
+   "wd5",
+   "GEHC_ExternalSite"
+  ],
+  [
+   "rockwellautomation",
+   "wd1",
+   "External_Rockwell_Automation"
+  ],
+  [
+   "medtronic",
+   "wd1",
+   "MedtronicCareers"
+  ],
+  [
+   "gartner",
+   "wd5",
+   "EXT"
+  ],
+  [
+   "lseg",
+   "wd3",
+   "Careers"
+  ],
+  [
+   "equifax",
+   "wd5",
+   "External"
+  ],
+  [
+   "transunion",
+   "wd5",
+   "TransUnion"
+  ],
+  [
+   "ciena",
+   "wd5",
+   "Careers"
+  ],
+  [
+   "ptc",
+   "wd1",
+   "PTC"
+  ],
+  [
+   "marvell",
+   "wd1",
+   "MarvellCareers"
+  ],
+  [
+   "ebay",
+   "wd5",
+   "apply"
+  ],
+  [
+   "cigna",
+   "wd5",
+   "cignacareers"
+  ],
+  [
+   "cloudera",
+   "wd5",
+   "External_Career"
+  ],
+  [
+   "autodesk",
+   "wd1",
+   "Ext"
+  ],
+  [
+   "fis",
+   "wd5",
+   "SearchJobs"
+  ],
+  [
+   "illumina",
+   "wd1",
+   "illumina-careers"
+  ],
+  [
+   "baxter",
+   "wd1",
+   "baxter"
+  ],
+  [
+   "ntrs",
+   "wd1",
+   "northerntrust"
+  ],
+  [
+   "pwc",
+   "wd3",
+   "Global_Experienced_Careers"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Summer '27 Hunter - Autofill",
+  "version": "1.0.0",
+  "description": "Fills internship applications from your local Summer '27 Hunter profile. Never submits for you.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8777/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Summer '27 Hunter" },
+  "commands": {
+    "fill": { "suggested_key": { "default": "Alt+Shift+F" }, "description": "Fill this application form" }
+  },
+  "content_scripts": [{
+    "matches": [
+      "https://boards.greenhouse.io/*", "https://job-boards.greenhouse.io/*", "https://*.greenhouse.io/*",
+      "https://jobs.lever.co/*", "https://jobs.ashbyhq.com/*", "https://*.myworkdayjobs.com/*",
+      "https://jobs.smartrecruiters.com/*", "https://*.smartrecruiters.com/*", "https://*.icims.com/*"
+    ],
+    "js": ["filler.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }]
+}
